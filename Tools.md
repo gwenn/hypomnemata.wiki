@@ -2,7 +2,7 @@
 ### Restore lost session
 ```sh
 (ssh remote_host)
- vncconfig -display :<n> -connect <myip>
+vncconfig -display :<n> -connect <myip>
 ```
 ## Jad
 ```sh

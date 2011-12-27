@@ -13,9 +13,8 @@ awk 'BEGIN {FS=","}; { for (i = 1; i <= NF; i++) print i-1 " " $i }'
 cat my.csv | awk 'BEGIN {FS=";";OFS=";"} {print $1,"",$3,$5,$6,$7,"",$2,$4,$8,$9,$10,"","","","","","","",$14,"","","","","",$15,"",$11,$12,$13}' > my_.csv
 ```
 ### CSV fix ('NULL' -> blank)
-```sh
-awk -F ';' '$3 ~ /NULL/ { next } {gsub(/\<NULL\>/, "")}1' my.csv
-```
+    awk -F ';' '$3 ~ /NULL/ { next } {gsub(/\<NULL\>/, "")}1' my.csv
+
 ### CSV header
 ```awk
 NR == 1 {

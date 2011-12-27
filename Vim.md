@@ -1,3 +1,10 @@
+### Tips
+* [VIM Quick Reference Card](http://tnerual.eriogerg.free.fr/vimqrc.html) \
+* [Vimdoc](http://vimdoc.sourceforge.net/) \
+* [Vim Tips wiki](http://vim.wikia.com/wiki/Main_Page) \
+* [Vim Notes](http://www.swaroopch.com/notes/Vim) \
+* [Best of Vim Tips](http://rayninfo.co.uk/vimtips.html)
+
 ### Search
 * `*` Search forward for the keyword under the cursor
 * `#` Same as "*", but search backward
@@ -5,7 +12,8 @@
 * `/{pattern}[/]<CR>` Search forward
 * `?{pattern}[?]<CR>` Search backward
 
-    :%s/\_. -> /, /gc Multine match
+### Multiline match
+    :%s/\_. -> /, /gc
 
 ### Move
 `[{` Move to the start of the current block
@@ -35,24 +43,28 @@ map \M <Esc>:set noet sw=8 sts=0 ts=8<CR>
 map \m <Esc>:set et sw=2 sts=2<CR>
 ```
 ### Modeline
-    # vim: set expandtab softtabstop=2 shiftwidth=2:
-
-### Alter
+```vim
+<!-- vim: set encoding=utf-8: -->
+# vim: set expandtab softtabstop=2 shiftwidth=2:
+```
+### Global command
     :[range]g[lobal]/{pattern}/[cmd]<CR> where {pattern} matches
     :[range]g[lobal]!/{pattern}/[cmd]<CR> where {pattern} does NOT match
 
+### Alter
 * `C-X` Decrement a number
 * `C-A` Increment a number
 
 * `gum` Lowercase text operated on by motion m
 * `gUm` Uppercase text operated on by motion m
 
-### Number lines
+### Append line numbers
     %s/^/\=strpart(eval(line('.')-1)." ",0,&ts)
 
 ### Format current XML buffer
     :%!xmllint --format -
-
+### Reformat code
+`gg=G` or `G=gg`
 ### Customize vimdiff
     :set diffopt=filler,iwhite
 ### Transform diff/patch
@@ -64,3 +76,6 @@ map \m <Esc>:set et sw=2 sts=2<CR>
 ### Tags
     ctags -R -V --exclude='.svn'
     :set tags+=$MY_REP/tags,$OTHER_REP/tags
+
+### Windows keys
+`C-Q` = `C-V` [doc](http://vimdoc.sourceforge.net/htmldoc/gui_w32.html)

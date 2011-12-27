@@ -1,0 +1,29 @@
+[Subversion Sucks](http://harmful.cat-v.org/software/svn/)
+
+### Pseudo-stashing
+```sh
+# local copy may have been edited
+svn copy DOT_OR_TRUNK_URL TEMP_BRANCH_URL
+svn switch TEMP_BRANCH_URL
+svn commit -m "Stashed"
+svn switch TRUNK_URL
+#... hack away in trunk ...
+svn commit -m "..."
+svn merge TEMP_BRANCH_URL .
+svn rm TEMP_BRANCH_URL
+#... continue hacking
+```
+### Patch
+```sh
+svn diff TRUNK_URL TEMP_BRANCH_URL > my.patch
+```
+### Branch merging
+[Help](http://svnbook.red-bean.com/nightly/en/svn.branchmerge.basicmerging.html)
+```sh
+svn merge --reintegrate
+```
+### Custom diff viewer
+```sh
+#!/bin/bash
+shift 5;/usr/bin/gvimdiff -f "$@"
+```

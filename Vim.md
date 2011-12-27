@@ -1,8 +1,8 @@
 ### Tips
-* [VIM Quick Reference Card](http://tnerual.eriogerg.free.fr/vimqrc.html) \
-* [Vimdoc](http://vimdoc.sourceforge.net/) \
-* [Vim Tips wiki](http://vim.wikia.com/wiki/Main_Page) \
-* [Vim Notes](http://www.swaroopch.com/notes/Vim) \
+* [VIM Quick Reference Card](http://tnerual.eriogerg.free.fr/vimqrc.html)
+* [Vimdoc](http://vimdoc.sourceforge.net/)
+* [Vim Tips wiki](http://vim.wikia.com/wiki/Main_Page)
+* [Vim Notes](http://www.swaroopch.com/notes/Vim)
 * [Best of Vim Tips](http://rayninfo.co.uk/vimtips.html)
 
 ### Search

@@ -22,8 +22,14 @@ svn diff TRUNK_URL TEMP_BRANCH_URL > my.patch
 ```sh
 svn merge --reintegrate
 ```
+### Log
+```sh
+svn log --limit 5 --stop-on-copy
+```
 ### Custom diff viewer
 ```sh
+$ svn diff --diff-cmd $HOME/svndiff
+$ cat $HOME/svndiff
 #!/bin/bash
 shift 5;/usr/bin/gvimdiff -f "$@"
 ```

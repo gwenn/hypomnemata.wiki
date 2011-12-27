@@ -21,13 +21,18 @@
 * `softtabstop` (sts) (0) (useful only when shiftwidth <> tabstop)
 
 ```vim
-'no tab
+"no tab
 set et sw=2 sts=2 (set expandtab shiftwidth=2 softtabstop=2)
 set et sw=2 sts=2 ts=7
 
-'tab
+"tab
 set noet sw=2 sts=0 ts=2
 set noet sw=7 sts=0 ts=7
+```
+### Swith between Tab or Space
+```vim
+map \M <Esc>:set noet sw=8 sts=0 ts=8<CR>
+map \m <Esc>:set et sw=2 sts=2<CR>
 ```
 ### Modeline
     # vim: set expandtab softtabstop=2 shiftwidth=2:
@@ -55,7 +60,7 @@ set noet sw=7 sts=0 ts=7
 ### Customize Perl
     :compiler perl
     :set makeprg=/path/to/perl\ -c\ -W\ %
-    autocmd BufRead *.pl compiler perl | set makeprg=/path/to/perl\ -c\ -W\ %
+    autocmd BufRead *.pl,*.pm compiler perl | set makeprg=/path/to/perl\ -c\ -W\ %
 ### Tags
     ctags -R -V --exclude='.svn'
     :set tags+=$MY_REP/tags,$OTHER_REP/tags

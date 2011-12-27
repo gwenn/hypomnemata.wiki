@@ -14,6 +14,21 @@
 * `gf` Edit the file whose name is under or after the cursor
 * `C-w gf` Edit the file whose name is under or after the cursor in a new tab
 
+### Tab vs Space
+* `tabstop` (ts) (8)
+* `expandtab` (et) (`noexpandtab`)
+* `shiftwidth` (sw) (8)
+* `softtabstop` (sts) (0) (useful only when shiftwidth <> tabstop)
+
+```vim
+'no tab
+set et sw=2 sts=2 (set expandtab shiftwidth=2 softtabstop=2)
+set et sw=2 sts=2 ts=7
+
+'tab
+set noet sw=2 sts=0 ts=2
+set noet sw=7 sts=0 ts=7
+```
 ### Modeline
     # vim: set expandtab softtabstop=2 shiftwidth=2:
 

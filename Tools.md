@@ -1,3 +1,7 @@
+## XML Soft
+[xmllint](http://xmlsoft.org/)
+[xsltproc](http://xmlsoft.org/XSLT/xsltproc2.html)
+
 ## Vnc
 ### Restore lost session
 ```sh

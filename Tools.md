@@ -24,3 +24,9 @@ Domain   <domain>
 
 Proxy    myproxy:myport
 ```
+
+## Cmd
+### Filename completion
+[Make filename completion work in the cmd shell](http://research.microsoft.com/~simonpj/win32-cheat.html#completion)
+### Copy/paste
+[Make the cmd shell have decent copy/paste](http://research.microsoft.com/~simonpj/win32-cheat.html#cmd)

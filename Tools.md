@@ -1,27 +1,32 @@
-## XML Soft
+### XML Soft
 [xmllint](http://xmlsoft.org/)
 [xsltproc](http://xmlsoft.org/XSLT/xsltproc2.html)
 
-## Vnc
-### Restore lost session
+### Vnc
+#### Restore lost session
 ```sh
 (ssh remote_host)
 vncconfig -display :<n> -connect <myip>
 ```
-## Jad
+### Jad
 ```sh
 jad.exe -o -r -sjava -d../src ./**/*.class
 ```
-## Trang
+### Trang
 ```sh
 java -jar trang.jar my.xml my.rnc
 ```
-## Cntlm
+
+### XLS to CSV
+```sh
+xls2csv -c\; -q0 my.xls
+```
+### Cntlm
 ```sh
 cntlm -v -f -c cntlm.ini
 cntlm -H -u <login> -d <domain>
 ```
-### Config
+#### Config
 ```ini
 Username <login>
 Domain   <domain>
@@ -29,8 +34,8 @@ Domain   <domain>
 Proxy    myproxy:myport
 ```
 
-## Cmd
-### Filename completion
+### Cmd
+#### Filename completion
 [Make filename completion work in the cmd shell](http://research.microsoft.com/~simonpj/win32-cheat.html#completion)
-### Copy/paste
+#### Copy/paste
 [Make the cmd shell have decent copy/paste](http://research.microsoft.com/~simonpj/win32-cheat.html#cmd)

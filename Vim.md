@@ -40,3 +40,7 @@
 ### Customize Perl
     :compiler perl
     :set makeprg=/path/to/perl\ -c\ -W\ %
+    autocmd BufRead *.pl compiler perl | set makeprg=/path/to/perl\ -c\ -W\ %
+### Tags
+    ctags -R -V --exclude='.svn'
+    :set tags+=$MY_REP/tags,$OTHER_REP/tags

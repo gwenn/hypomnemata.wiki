@@ -28,8 +28,9 @@ svn log --limit 5 --stop-on-copy
 ```
 ### Custom diff viewer
 ```sh
-$ svn diff --diff-cmd $HOME/svndiff
-$ cat $HOME/svndiff
+$ alias svndiff="svndiff --diff-cmd $HOME/svndiff"
+$ cat ~/svndiff
 #!/bin/bash
 shift 5;/usr/bin/gvimdiff -f "$@"
+$ chmod u+x ~/svndiff
 ```

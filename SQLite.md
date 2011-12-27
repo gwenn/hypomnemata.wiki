@@ -14,7 +14,7 @@ gcc -shared -o libsqlite-ext-pcre.so -Wall -g -fPIC $cflags pcre.c $libs
 ```
 .load ../libsqlite-ext-csv.so
 CREATE VIRTUAL TABLE vt USING csv('my.csv', ';', USE_HEADER_ROW);
-pragma table_info(vt);
+PRAGMA table_info(vt);
 ```
 ## Compilation on MinGW
 ```sh

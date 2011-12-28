@@ -1,8 +1,17 @@
-### Filtering
+### Pruning
 ```sh
 find -type d -name '.svn' -prune -o ...
+find -wholename '*/target' -prune -o ...
 ```
 
+### Regexp
+```sh
+find -type f -regex '.*\(sh\|rb\)$'
+```
+### Negation
+```sh
+find -type f \(-not -name '*.rb' -delete \)
+```
 ### Grepping search result
 ```sh
 find -type f -print0 | xargs -0 zgrep ...
@@ -23,4 +32,5 @@ find -mtime +10 -mtime -12
 ### Depth
 ```sh
 find -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} \;
+find -depth -mindepth 1 -type d -empty -delete
 ```

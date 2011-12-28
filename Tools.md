@@ -42,3 +42,6 @@ Proxy    myproxy:myport
 [Make filename completion work in the cmd shell](http://research.microsoft.com/~simonpj/win32-cheat.html#completion)
 #### Copy/paste
 [Make the cmd shell have decent copy/paste](http://research.microsoft.com/~simonpj/win32-cheat.html#cmd)
+### MSW tools
+[Open Command Window Here](http://www.microsoft.com/windowsxp/downloads/powertoys/xppowertoys.mspx)
+[Ctrl2Cap](http://www.microsoft.com/technet/sysinternals/Miscellaneous/Ctrl2Cap.mspx)

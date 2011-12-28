@@ -1,0 +1,5 @@
+* [Nonlinear Science FAQ](http://www.faqs.org/faqs/sci/nonlinear-faq/index.html)
+* [sci.fractals FAQ](http://www.faqs.org/faqs/sci/fractals-faq/)
+* [Fractales 1](http://www.obside.fr/fractales/)
+* [Fractales 2](http://josephv.test.free.fr/fractal.html)
+* [Chaotic Maps](http://www.ibiblio.org/e-notes/Chaos/contents.htm)

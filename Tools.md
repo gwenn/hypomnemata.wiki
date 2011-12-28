@@ -5,6 +5,8 @@
 ### Graphviz
 [An Introduction to GraphViz](http://www.linuxjournal.com/article/7275)
 
+### Iconv
+    iconv -c -f CP1252 -t ASCII//TRANSLIT $1 | dos2unix > _$1 && mv _$1 $1
 ### Vnc
 #### Restore lost session
 ```sh

@@ -5,13 +5,10 @@ find -wholename '*/target' -prune -o ...
 ```
 
 ### Regexp
-```sh
-find -type f -regex '.*\(sh\|rb\)$'
-```
+    find -type f -regex '.*\(sh\|rb\)$'
 ### Negation
-```sh
-find -type f \(-not -name '*.rb' -delete \)
-```
+    find -type f \(-not -name '*.rb' -delete \)
+
 ### Grepping search result
 ```sh
 find -type f -print0 | xargs -0 zgrep ...

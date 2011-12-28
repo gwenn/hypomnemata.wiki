@@ -2,6 +2,9 @@
 [xmllint](http://xmlsoft.org/)
 [xsltproc](http://xmlsoft.org/XSLT/xsltproc2.html)
 
+### Graphviz
+[An Introduction to GraphViz](http://www.linuxjournal.com/article/7275)
+
 ### Vnc
 #### Restore lost session
 ```sh

@@ -3,3 +3,6 @@
 * [Fractales 1](http://www.obside.fr/fractales/)
 * [Fractales 2](http://josephv.test.free.fr/fractal.html)
 * [Chaotic Maps](http://www.ibiblio.org/e-notes/Chaos/contents.htm)
+* [List of chaotic maps](http://en.wikipedia.org/wiki/List_of_chaotic_maps)
+* [Chaotic maps](http://en.wikipedia.org/wiki/Category:Chaotic_maps)
+* [The Lorenz Attractor](http://paulbourke.net/fractals/lorenz/)

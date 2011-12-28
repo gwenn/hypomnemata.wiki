@@ -1,4 +1,5 @@
 [Subversion Sucks](http://harmful.cat-v.org/software/svn/)
+[DVCS wishlist](http://chneukirchen.org/blog/archive/2006/04/my-dvcs-wishlist.html)
 
 ### Pseudo-stashing
 ```sh

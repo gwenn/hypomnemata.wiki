@@ -4,6 +4,10 @@
 * [Vim Tips wiki](http://vim.wikia.com/wiki/Main_Page)
 * [Vim Notes](http://www.swaroopch.com/notes/Vim)
 * [Best of Vim Tips](http://rayninfo.co.uk/vimtips.html)
+* [Quick Reference](http://docstore.mik.ua/orelly/unix/vi/appa_01.htm)
+* [Vim Cookbook](http://www.oualline.com/vim-cook.html)
+* [Graphical vi-vim Cheat Sheet and Tutorial](http://www.viemu.com/a_vi_vim_graphical_cheat_sheet_tutorial.html)
+* [Linux Productivity Magazine - VI and Vim](http://www.troubleshooters.com/lpm/200212/200212.htm)
 
 ### Search
 * `*` Search forward for the keyword under the cursor

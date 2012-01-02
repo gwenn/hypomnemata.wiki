@@ -1,3 +1,11 @@
+### Values vs References
+* array: value type.
+* channel: reference type (with 'make').
+* map: reference type (with 'make').
+* slice: reference type (with 'make').
+* string: const (immutable) reference type.
+* user defined data type: value type except with 'new': pointer/reference type.
+
 ### Zero values
 ```go
 package main

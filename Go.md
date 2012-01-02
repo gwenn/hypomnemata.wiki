@@ -15,9 +15,19 @@ func main() {
 	fmt.Printf("bool: %t\n", b) // bool: false
 	var a interface{}
 	fmt.Printf("any: %v\n", a) // any: <nil>
+
 	var sl []interface{}
 	fmt.Printf("slice: %v\n", sl) // slice: []
+	// sl[0] = 1 panic
 	var sli []interface{} = make([]interface{}, 2)
 	fmt.Printf("slice init: %v\n", sli) // slice init: [<nil> <nil>]
+	sli[0] = 1
+
+	var m map[string]int
+	fmt.Printf("map: %v\n", m) // map: map[]
+	// m["test"] = 1 panic
+	var mi map[string]int = make(map[string]int)
+	fmt.Printf("map init: %v\n", mi) // slice init: map[]
+	mi["test"] = 1
 }
 ```

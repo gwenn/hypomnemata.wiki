@@ -27,6 +27,10 @@ svn merge --reintegrate
 ```sh
 svn log --limit 5 --stop-on-copy
 ```
+### Rollback revision X
+```
+svn merge -r X:X-1 [myfile]
+```
 ### Custom diff viewer
 ```sh
 $ alias svndiff="svndiff --diff-cmd $HOME/svndiff"

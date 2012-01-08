@@ -39,3 +39,8 @@ $ cat ~/svndiff
 shift 5;/usr/bin/gvimdiff -f "$@"
 $ chmod u+x ~/svndiff
 ```
+
+### Backup local changes
+```sh
+cut -d ' ' -f 7 svn.status | xargs zip -u local-changes.zip
+```

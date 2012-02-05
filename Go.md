@@ -39,3 +39,21 @@ func main() {
 	mi["test"] = 1
 }
 ```
+
+Exponential:
+```go
+package main
+
+import "fmt"
+
+func main() {
+  var rate float64 = 3. / 100.
+  fmt.Printf("Rate: %.2f\n", rate)
+  var initial_amount float64 = 100.
+  amount := initial_amount
+  for year := 1; amount < (initial_amount * 2); year++ {
+    amount += amount * rate
+    fmt.Printf("After %d years: %.2f\n", year, amount)
+  }
+}
+```

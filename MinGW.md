@@ -19,6 +19,7 @@ gcc -DSQLITE_ENABLE_COLUMN_METADATA \
   sqlite3.def \
   -Wl,--out-implib=libsqlite3.dll.a
 ```
+[Specify the libraries for the linker to use](http://mingw.org/wiki/Specify_the_libraries_for_the_linker_to_use)
 
 ### Install Dev lib
 ```sh

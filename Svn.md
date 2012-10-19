@@ -50,7 +50,7 @@ In ~/.subversion/config:
 ```
 [miscellany]
 global-ignores = *.iml .idea .settings
-````
+```
 
 ### Proxy
 In ~/.subversion/servers:
@@ -58,4 +58,4 @@ In ~/.subversion/servers:
 [global]
 http-proxy-host = defaultproxy.whatever.com
 http-proxy-port = 7000
-````
+```

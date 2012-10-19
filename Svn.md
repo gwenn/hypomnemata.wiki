@@ -44,3 +44,10 @@ $ chmod u+x ~/svndiff
 ```sh
 cut -d ' ' -f 7 svn.status | xargs zip -u local-changes.zip
 ```
+
+### Global ignores
+In ~/.subversion/config:
+```
+[miscellany]
+global-ignores = *.iml .idea .settings
+````

@@ -1,3 +1,5 @@
+[Go test](http://play.golang.org/p/qqt6TFrqYG)
+
 ```java
 		float f = 18632227f;
 		System.out.println("f = " + f); // f = 1.8632228E7

@@ -18,6 +18,7 @@ vncconfig -display :<n> -connect <myip>
 jad.exe -o -r -sjava -d../src ./**/*.class
 ```
 ### Trang
+[Manual](http://www.thaiopensource.com/relaxng/trang-manual.html#xml-input)
 ```sh
 java -jar trang.jar my.xml my.rnc
 ```

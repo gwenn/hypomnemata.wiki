@@ -24,3 +24,8 @@ $ sensors
 $ acpi -V
 $ cpufreq-info
 ```
+
+### CD-ROM & interrupt
+```bash
+mplayer -cdrom-device /dev/sr0 cdda:// -cache 5000
+```

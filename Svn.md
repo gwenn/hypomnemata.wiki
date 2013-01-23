@@ -44,3 +44,18 @@ $ chmod u+x ~/svndiff
 ```sh
 cut -d ' ' -f 7 svn.status | xargs zip -u local-changes.zip
 ```
+
+### Global ignores
+In ~/.subversion/config:
+```
+[miscellany]
+global-ignores = *.iml .idea .settings
+```
+
+### Proxy
+In ~/.subversion/servers:
+```
+[global]
+http-proxy-host = defaultproxy.whatever.com
+http-proxy-port = 7000
+```

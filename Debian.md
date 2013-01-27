@@ -12,11 +12,6 @@ $ visudo
 gwenn	ALL=NOPASSWD: /sbin/halt, /sbin/reboot
 ```
 
-### Flash & sound
-```sh
-LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libc/memcpy-preload.so /usr/bin/chromium
-```
-
 ### Misc
 ```sh
 $ cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor

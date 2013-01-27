@@ -2,8 +2,8 @@
 
 ### Packages list
 ```sh
-aptitude search "?installed(?not(?automatic))" 
-dpkg --get-selections
+aptitude search '~i!~M' -F '%p'
+aptitude search '~M' -F '%p'
 ```
 
 ### Sudo

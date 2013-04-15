@@ -1,4 +1,6 @@
-# Patch for http://jira.codehaus.org/browse/MWEBSTART-113
+# Patch
+
+See http://jira.codehaus.org/browse/MWEBSTART-113
 
 ```diff
 Index: pom.xml

@@ -46,5 +46,5 @@ Proxy    myproxy:myport
 #### Copy/paste
 [Make the cmd shell have decent copy/paste](http://research.microsoft.com/~simonpj/win32-cheat.html#cmd)
 ### MSW tools
-[Open Command Window Here](http://www.microsoft.com/windowsxp/downloads/powertoys/xppowertoys.mspx)
+[Open Command Window Here](http://windows.microsoft.com/en-US/windows/xp-downloads#2TC=powertoys)
 [Ctrl2Cap](http://www.microsoft.com/technet/sysinternals/Miscellaneous/Ctrl2Cap.mspx)

@@ -18,6 +18,7 @@
 
 ### Multiline match
     :%s/\_. -> /, /gc
+    /<\(\w\+\)>\_s*<\/\1> 
 
 ### Move
 `[{` Move to the start of the current block

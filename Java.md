@@ -1,3 +1,78 @@
+### Blocking Executor:
+https://today.java.net/pub/a/today/2008/10/23/creating-a-notifying-blocking-thread-pool-executor.html
+```java
+public class BlockingThreadPoolExecutor extends ThreadPoolExecutor {
+	private static final Logger LOG = Logger.getLogger(BlockingThreadPoolExecutor.class);
+	private final Semaphore semaphore;
+
+	public BlockingThreadPoolExecutor(int nThreads) {
+		super(nThreads, nThreads,
+				0L, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<Runnable>(nThreads));
+		this.semaphore = new Semaphore(nThreads);
+	}
+
+	@Override
+	public void execute(Runnable task) {
+		try {
+			semaphore.acquire();
+		} catch (InterruptedException e) {
+			LOG.error("interrupted", e);
+			throw new RuntimeException(e);
+		}
+
+		boolean failed = true;
+		try {
+			super.execute(task);
+			failed = false;
+		} finally {
+			if (failed) {
+				semaphore.release();
+			}
+		}
+	}
+
+	@Override
+	protected void afterExecute(Runnable r, Throwable t) {
+		semaphore.release();
+	}
+}
+```
+
+```java
+final ExecutorService pool = new BlockingThreadPoolExecutor(param.nThreads);
+final ExecutorService cPool = Executors.newCachedThreadPool();
+try {
+	for (final String task : tasks) {
+		final Future<Boolean> future = pool.submit(new Task(task));
+		cPool.submit(new Runnable() {
+			@Override
+			public void run() {
+				try {
+					future.get(10, TimeUnit.MINUTES);
+				} catch (TimeoutException e) {
+					// trace
+					future.cancel(true);
+				} catch (Throwable t) {
+					// trace
+				}
+			}
+		});
+	}
+} finally {
+	pool.shutdown();
+	try {
+		if (!pool.awaitTermination(5, TimeUnit.MINUTES)) {
+			pool.shutdownNow();
+			if (!pool.awaitTermination(1, TimeUnit.MINUTES)) {
+				LOG.error("pool did not terminate");
+			}
+		}
+	} catch (InterruptedException e) {
+		pool.shutdownNow();
+	}
+}
+```
+
 ### Lazy initialization holder class idiom (in Effective Java book)
 ```java
 public class MyLazyComponent {

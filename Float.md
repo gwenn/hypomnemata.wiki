@@ -25,3 +25,21 @@
 		System.out.printf("%d\n", l); // 4715766760849014784
 		System.out.println(Long.toBinaryString(l)); // 100000101110001110001001110001001000000000000000000000000000000
 ```
+
+```java
+	public static void main(String[] args) {
+		int i = 10_000_000;
+		float f;
+		while (true) {
+			f = i;
+			if (((int)f) != i) {
+				System.out.printf("i = %d, f = %f", i, f);
+				break;
+			} else if (i > 20_000_000) {
+				break;
+			}
+			i++;
+		}
+	}
+// i = 16777217, f = 16777216.000000
+```

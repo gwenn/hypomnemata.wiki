@@ -24,6 +24,7 @@ comm -1 -2 one_file other_file
 ### Disk usage
 ```sh
 du -h --max-depth=1
+du -s * | sort -n
 ```
 
 ### Numbering

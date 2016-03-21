@@ -115,3 +115,19 @@ else
   echo '$1' $1
 fi
 ```
+
+### Signal
+```sh
+function term
+{
+	echo "SIGTERM detected for $$!"
+	pkill -P $$
+}
+
+trap term SIGTERM
+
+./signalsub.sh # sleep 15
+RC=$?
+echo "SYSTEM: Fin"
+exit $RC
+```

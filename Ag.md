@@ -1,0 +1,5 @@
+## .agignore
+```
+.idea
+target
+```

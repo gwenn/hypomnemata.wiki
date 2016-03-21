@@ -38,3 +38,8 @@ NR == 1 { print "DIFF" FS $0; next }
 /^< / {sub(/^< /, "-" FS); print; next }
 /^> / {sub(/^> /, "+" FS); print; next }
 ```
+
+### TSV change/force column value
+```awk
+BEGIN { FS = "\t"; OFS = "\t" } { $12 = "0"; print $0 }
+```

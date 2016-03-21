@@ -16,12 +16,20 @@ for i in *.dat; do mv $i `basename $i .dat`_2011.dat; done
 ### Current directory
 ```sh
 # $_ works even when script is sourced
+# But must be the first line in the script
 SCRIPT_DIR=$(cd "$(dirname "$_")" && pwd)
 echo '$(cd "$(dirname "$_")" && pwd)' $SCRIPT_DIR
 
 SCRIPTDIR=$(dirname "$0")
 echo '$(dirname "$0")' $SCRIPTDIR
 ```
+
+```sh
+echo $_ # OK
+echo SCRIPTDIR
+echo $_ # KO
+```
+
 
 ### Args
 ```sh

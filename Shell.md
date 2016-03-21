@@ -22,3 +22,24 @@ echo '$(cd "$(dirname "$_")" && pwd)' $SCRIPT_DIR
 SCRIPTDIR=$(dirname "$0")
 echo '$(dirname "$0")' $SCRIPTDIR
 ```
+
+### Args
+```sh
+batchId=
+LogPath=reportLog_$$.log
+quis=
+for opt in "$@"; do
+    case $opt in
+    HEBDO )
+        batchId=303004
+        LogPath=reportLogHebdo_$$.log ;;
+    HEBDO,NY,STRESSED )
+        batchId=303026
+        LogPath=reportLogHebdoStressedNY_$$.log ;;
+    QUIS )
+        quis=$opt
+    * )
+        print "erreur: $opt n'est pas reconnu."
+    esac
+done
+```

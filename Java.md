@@ -100,3 +100,13 @@ public class MyLazyComponent {
 LIB=/path/to/lib
 java -cp "$LIB/*" ...
 ```
+
+### SimpleDateFormat
+```java
+SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy");
+// Pour palier le fait que les années ne sont que sur deux caractères:
+Calendar cal = Calendar.getInstance();
+cal.clear();
+cal.set(Calendar.YEAR, 2000);
+sdf.set2DigitYearStart(cal.getTime());
+```

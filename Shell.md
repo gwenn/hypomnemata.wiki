@@ -70,3 +70,9 @@ do
   echo $i
 done
 ```
+
+### Space
+```sh
+TEST='{"B.3 CMBS":CMBS;"B.1 ABS":ABS;"A.2 OFFE":OFFE;"A.1 HYPO":HYPO;"B.4 RMBS":RMBS;"FINANCIA":Financial}'
+echo "$TEST"
+```

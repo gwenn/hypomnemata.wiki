@@ -76,3 +76,23 @@ done
 TEST='{"B.3 CMBS":CMBS;"B.1 ABS":ABS;"A.2 OFFE":OFFE;"A.1 HYPO":HYPO;"B.4 RMBS":RMBS;"FINANCIA":Financial}'
 echo "$TEST"
 ```
+
+### Test
+```sh
+echo '$1' $1
+if [ -z $1 ]; then
+  echo 'no $1'
+else
+  echo '$1' $1
+fi
+if [ -n "$1" ]; then
+  echo '$1' $1
+else
+  echo 'no $1'
+fi
+if [ "$1" == "" ]; then
+  echo 'no $1'
+else
+  echo '$1' $1
+fi
+```

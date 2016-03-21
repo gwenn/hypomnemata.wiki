@@ -55,3 +55,10 @@ done
 `"$@"` == `$@`
 but
 `"$*"` != `$*`
+
+### Expression
+```sh
+# if $1 is specified, D_DATE="-d_date $1"
+# otherwise, D_DATE is empty
+typeset D_DATE=${1:+"-d_date ${1}"}
+```

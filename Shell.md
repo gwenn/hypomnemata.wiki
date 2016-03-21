@@ -62,3 +62,11 @@ but
 # otherwise, D_DATE is empty
 typeset D_DATE=${1:+"-d_date ${1}"}
 ```
+
+### Loop
+```sh
+for i in {1..100}
+do
+  echo $i
+done
+```

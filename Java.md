@@ -120,3 +120,14 @@ try {
 ...
 }
 ```
+```java
+final Properties params = new Properties();
+InputStream in = null;
+try {
+  final URL url = Resources.getResource("scenarisk/hbase.properties");
+  in = Resources.asByteSource(url).openStream();
+  params.load(in);
+} finally {
+...
+}
+```

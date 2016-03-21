@@ -43,3 +43,6 @@ NR == 1 { print "DIFF" FS $0; next }
 ```awk
 BEGIN { FS = "\t"; OFS = "\t" } { $12 = "0"; print $0 }
 ```
+```awk
+BEGIN { FS = "\t"; OFS = "\t" } ($1 == "Sigma:") { for (i = 2; i <= NF; i++) { $i = "0.000000" } } { print }
+```

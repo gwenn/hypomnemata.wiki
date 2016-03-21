@@ -50,3 +50,8 @@ or
 ```awk
 BEGIN { FS = "\t"; OFS = "\t" } ($1 == "Sigma:") { s=$1; for (i = 2; i <= NF; i++) { s = s OFS "0.000000" }; $0=s }; { print }
 ```
+
+### TSV extract block
+```awk
+BEGIN { FS = "\t"; OFS = "|" } ($1 == "Spread_Credit:") { SC = $2; SE = $3 } ($1 == "Param_Modele:") { print SC, SE, $2 }
+```

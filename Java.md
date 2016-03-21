@@ -110,3 +110,13 @@ cal.clear();
 cal.set(Calendar.YEAR, 2000);
 sdf.set2DigitYearStart(cal.getTime());
 ```
+
+### URL to Path
+```java
+URL url = Resources.getResource(...);
+try {
+  return new File(url.toURI());
+} catch (URISyntaxException e) {
+...
+}
+```

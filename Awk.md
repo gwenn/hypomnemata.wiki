@@ -55,3 +55,6 @@ BEGIN { FS = "\t"; OFS = "\t" } ($1 == "Sigma:") { s=$1; for (i = 2; i <= NF; i+
 ```awk
 BEGIN { FS = "\t"; OFS = "|" } ($1 == "Spread_Credit:") { SC = $2; SE = $3 } ($1 == "Param_Modele:") { print SC, SE, $2 }
 ```
+```awk
+BEGIN { FS = "\t"; OFS = "|" } ($1 == "Secteur:" && $2 == "REFERENCE") { print $3, $7 }
+```

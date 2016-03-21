@@ -1,5 +1,0 @@
-## .agignore
-```
-.idea
-target
-```

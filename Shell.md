@@ -52,6 +52,25 @@ for opt in "$@"; do
 done
 ```
 
+```sh
+shift 4
+while [ -n "$1" ]; do
+  case $1 in
+  Reduced )
+    RISK_FACTORS_SET=$1 ;;
+  Full )
+    RISK_FACTORS_SET=$1 ;;
+  -QIS )
+    QIS=$1 ;;
+  * )
+    TYPE_VAR=$1
+    DATE_ECARTTYPE=$2
+    shift
+  esac
+  shift
+done
+```
+
 `"$@"` == `$@`
 but
 `"$*"` != `$*`

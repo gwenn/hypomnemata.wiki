@@ -30,3 +30,11 @@ cd /c/sqlite-autoconf-3070701
 make
 make install
 ```
+
+### Command line
+```sh
+sqlite3 path-to.db "DDL"
+```
+```sh
+echo ".import '$TMP_FILE' table_name" | sqlite3
+```

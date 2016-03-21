@@ -25,6 +25,7 @@ comm -1 -2 one_file other_file
 ```sh
 du -h --max-depth=1
 du -s * | sort -n
+du -h --max-depth=1 | awk '{printf "%s %08.2f\t%s\n", index("KMG", substr($1, length($1))), substr($1, 0, length($1)-1), $0}' | sort -r | cut -f2,3
 ```
 
 ### Numbering

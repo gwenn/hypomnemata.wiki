@@ -94,3 +94,9 @@ public class MyLazyComponent {
  - `a'.hashCode() == a.hashCode()` if state modification between a -> a' doesn't impact equals implementation.
  - `a.hashCode() == b.hashCode` if `a.equals(b)`
  - `a.hashCode()` may be `== b.hashCode()` even if not `a.equals(b)`
+
+### Classpath
+```sh
+LIB=/path/to/lib
+java -cp "$LIB/*" ...
+```

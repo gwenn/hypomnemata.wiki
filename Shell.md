@@ -83,6 +83,12 @@ typeset D_DATE=${1:+"-d_date ${1}"}
 ```
 
 ### Loop
+
+```sh
+for var in "$@"; do
+	echo "'$var'"
+done
+```
 ```sh
 for i in {1..100}
 do

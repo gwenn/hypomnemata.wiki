@@ -46,3 +46,7 @@ BEGIN { FS = "\t"; OFS = "\t" } { $12 = "0"; print $0 }
 ```awk
 BEGIN { FS = "\t"; OFS = "\t" } ($1 == "Sigma:") { for (i = 2; i <= NF; i++) { $i = "0.000000" } } { print }
 ```
+or
+```awk
+BEGIN { FS = "\t"; OFS = "\t" } ($1 == "Sigma:") { s=$1; for (i = 2; i <= NF; i++) { s = s OFS "0.000000" }; $0=s }; { print }
+```

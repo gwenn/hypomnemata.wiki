@@ -131,3 +131,57 @@ try {
 ...
 }
 ```
+
+### JAXB
+```java
+    public static Unmarshaller createUnmarshaller(ReferentielEco ref, int dateCalcul) throws JAXBException {
+        final JAXBContext jc = JAXBContext.newInstance(ValeurXML.class);
+        final Unmarshaller um = jc.createUnmarshaller();
+        um.setEventHandler(new DefaultValidationEventHandler()); // pour remonter les exceptions lancées par les XMLAdapter
+        um.setListener(new Unmarshaller.Listener() {
+            @Override
+            public void afterUnmarshal(Object target, Object parent) {
+                if (target instanceof AfterUnmarshall) {
+                    ((AfterUnmarshall) target).afterUnmarshal(ref, dateCalcul);
+                }
+            }
+        });
+        return um;
+    }
+```
+
+#### XSD
+
+##### Generation
+```java
+        final JAXBContext jc = JAXBContext.newInstance(ValeurXML.class, ListeValeurXML.class);
+        jc.generateSchema(new SchemaOutputResolver() {
+            @Override
+            public Result createOutput(String namespaceUri, String suggestedFileName) throws IOException {
+                return new StreamResult(new File(baseDir,/*suggestedFileName*/"ValeurXML.xsd"));
+            }
+        });
+```
+
+##### Validation
+```java
+        final URL xsd = Resources.getResource("ValeurXML.xsd");
+        SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        Schema schema = sf.newSchema(xsd);
+        Validator validator = schema.newValidator();
+        
+        Source xml;
+        try {
+            validator.validate(xml);
+        } catch (SAXException e) {
+            if (e instanceof SAXParseException) {
+                System.out.println("line = " + ((SAXParseException) e).getLineNumber());
+                System.out.println("column = " + ((SAXParseException) e).getColumnNumber());
+            }
+            System.out.println("Reason: " + e.getMessage());
+       }
+```
+### Mix StAX and JAXB
+```java
+
+```

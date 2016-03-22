@@ -183,5 +183,41 @@ try {
 ```
 ### Mix StAX and JAXB
 ```java
+final Unmarshaller um = ValeurXML.createUnmarshaller(referentielEco, 0);
+final XMLInputFactory xmlInputFactory = XMLInputFactory.newInstance();
 
+
+XMLStreamReader xmlsr = null;
+InputStream is = null;
+try {
+    // final String contentType = Files.probeContentType(f.toPath()); // does not work for gzipped xml file
+    final MediaType contentType = contentType(f); // tika
+    if (MediaType.APPLICATION_XML.equals(contentType)) {
+        xmlsr = xmlInputFactory.createXMLStreamReader(new StreamSource(f));
+    } else if (GZIP.equals(contentType)) {
+        is = Files.asByteSource(f).openBufferedStream();
+        is = new GZIPInputStream(is);
+        xmlsr = xmlInputFactory.createXMLStreamReader(new StreamSource(is, f.getPath()));
+    }
+    while (xmlsr.hasNext()) {
+        xmlsr.next();
+        if (xmlsr.isStartElement() && "ValeurXML".equals(xmlsr.getLocalName())) {
+            final ValeurXML o = um.unmarshal(xmlsr, ValeurXML.class).getValue();
+            if (footprintMeasured) {
+                final Footprint footprint = ObjectGraphMeasurer.measure(o);
+                min = min(min, footprint);
+                max = max(max, footprint);
+            }
+        }
+    }
+} finally {
+    IOUtils.closeQuietly(is);
+    if (xmlsr != null) {
+        try {
+            xmlsr.close();
+        } catch (XMLStreamException e) {
+            logger.error("Erreur lors du chargement de '{}'", f, e);
+        }
+    }
+}
 ```

@@ -24,8 +24,13 @@
 `[{` Move to the start of the current block
 
 ### Open
+[Open file under cursor](http://vim.wikia.com/wiki/Open_file_under_cursor)
 * `gf` Edit the file whose name is under or after the cursor
+* `C-w f` Edit the file whose name is under or after the cursor in a new window
 * `C-w gf` Edit the file whose name is under or after the cursor in a new tab
+
+[File completion](http://vim.wikia.com/wiki/Line/word/file/whatever_completion)
+* `<C-X><C-F>` filenames completion
 
 ### Tab vs Space
 * `tabstop` (ts) (8)
@@ -60,8 +65,10 @@ map \m <Esc>:set et sw=2 sts=2<CR>
 * `C-X` Decrement a number
 * `C-A` Increment a number
 
+[Switching case of characters](http://vim.wikia.com/wiki/Switching_case_of_characters)
 * `gum` Lowercase text operated on by motion m
 * `gUm` Uppercase text operated on by motion m
+* `g~m` Switch case
 
 ### Append line numbers
     %s/^/\=strpart(eval(line('.')-1)." ",0,&ts)

@@ -31,3 +31,16 @@ find -mtime +10 -mtime -12
 find -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} \;
 find -depth -mindepth 1 -type d -empty -delete
 ```
+
+### Misc
+```sh
+find ~/input/j/ -type f -printf "sort '%p' > '%p.sort'\n" | sh
+
+find -type d -name 'target' -prune -o -type d -name '.svn' -prune -o -type f -name '*.java' -print
+
+for d in $(cat dirs.lst); do find $d -maxdepth 1 -type f -print0 | xargs -0 grep $1; done
+for d in $(cat dirs.lst); do find $d -maxdepth 1 -type f -print0 | xargs -0 grep -wl $1; done
+for d in $(cat dirs.lst); do find $d -maxdepth 1 -type f -name "'*$1*'"; done
+
+for f in `find /data/ -type f -name '*.xml.gz' -not -name '*_Paris.xml.gz' -print`; do nf=`echo $f | sed -e 's/\(.*\).xml.gz/\1_Paris.xml.gz/'`; echo cp -p $f $nf; done
+```

@@ -45,6 +45,9 @@ $ chmod u+x ~/svndiff
 ```sh
 cut -d ' ' -f 7 svn.status | xargs zip -u local-changes.zip
 ```
+```sh
+svn st src/test/ | grep '^?' | cut -d' ' --output-delimiter=';' -f8
+```
 
 ### Global ignores
 In ~/.subversion/config:

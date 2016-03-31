@@ -13,6 +13,12 @@ for i in *.dat; do mv $i `basename $i .dat`_2011.dat; done
 ^typo^type^
 ```
 
+### Redirection
+```sh
+# attention, l'ordre est important
+~/idea.sh > ~/idea.log 2>&1 &
+```
+
 ### Current directory
 ```sh
 # $_ works even when script is sourced
@@ -136,4 +142,15 @@ trap term SIGTERM
 RC=$?
 echo "SYSTEM: Fin"
 exit $RC
+```
+
+### Date
+
+```sh
+weekday=`date +%u`
+if [ $weekday -eq 7 ]; then
+  echo "Sunday: $weekday"
+else
+  echo "Not sunday: $weekday"
+fi
 ```

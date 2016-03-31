@@ -37,6 +37,7 @@ $ alias svndiff="svndiff --diff-cmd $HOME/svndiff"
 $ cat ~/svndiff
 #!/bin/bash
 shift 5;/usr/bin/gvimdiff -f "$@"
+#/usr/bin/gvimdiff ${6} ${7}
 $ chmod u+x ~/svndiff
 ```
 

@@ -7,7 +7,7 @@
 
 ### Sed
 ```sh
-sed -e 's"</Trade>"</Trade>\n"g' ~/in.xml > ~/out.xml_
+sed -e 's"</Trade>"</Trade>\n"g' ~/in.xml > ~/out.xml
 ```
 
 ### Iconv

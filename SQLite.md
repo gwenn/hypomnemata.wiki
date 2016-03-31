@@ -38,3 +38,7 @@ sqlite3 path-to.db "DDL"
 ```sh
 echo ".import '$TMP_FILE' table_name" | sqlite3
 ```
+
+```sh
+sqlite3 -header -separator '  ' db.db3 "SELECT * FROM foo" > foo.tsv
+```

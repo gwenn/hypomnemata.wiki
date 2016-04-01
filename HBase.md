@@ -17,10 +17,40 @@ conn.close()
 ## Table
 
 ```java
+class TableDesc {
+    // nom de la table HBase
+    final TableName tableName;
+    // famille de colonnes
+    final byte[] family;
+    // durabilité des lignes insérées
+    final Durability durability;
+
+    TableDesc(Properties props, String prefix) {
+        tableName = TableName.valueOf(props.getProperty(prefix + ".table.namespace"),
+				props.getProperty(prefix + ".table.name"));
+        family = props.getProperty(prefix + ".family").getBytes(US_ASCII);
+        durability = Durability.valueOf(props.getProperty(prefix + ".durability"));
+    }
+}
+```
+
+```java
 Connection conn;
 TableName tableName;
 # Not threadsafe
 Table table = conn.getTable(tableName);
 ...
 table.close();
+```
+
+```java
+        final byte[] row;
+        Put put = new Put(row);
+        put.setDurability(tableDesc.durability);
+        put.addImmutable(tableDesc.family, ID_COLUMN, Bytes.toBytes(calcul.getId()));
+...
+        try (Table table = hbase.getTable(tableDesc.tableName)) {
+            // Ne faire l'insertion que si la ligne n'existe pas déjà:
+            final boolean created = table.checkAndPut(put.getRow(), tableDesc.family, ID_COLUMN, null, put);
+        }
 ```

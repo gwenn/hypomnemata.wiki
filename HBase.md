@@ -43,6 +43,8 @@ Table table = conn.getTable(tableName);
 table.close();
 ```
 
+## Put
+
 ```java
         final byte[] row;
         Put put = new Put(row);
@@ -53,4 +55,20 @@ table.close();
             // Ne faire l'insertion que si la ligne n'existe pas déjà:
             final boolean created = table.checkAndPut(put.getRow(), tableDesc.family, ID_COLUMN, null, put);
         }
+```
+
+## Get
+
+```java
+        final byte[] row;
+        try (Table table = hbase.getTable(tableDesc.tableName)) {
+            final Result r = table.get(new Get(row).addColumn(tableDesc.family, ID_COLUMN));
+            if (r.isEmpty()) {
+                return null;
+            }
+            final Cell cell = r.rawCells()[0];
+            final long id = Bytes.toLong(cell.getValueArray(), cell.getValueOffset());
+...
+        }
+
 ```

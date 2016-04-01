@@ -108,3 +108,20 @@ table.close();
         final byte[] row;
         final long count = table.incrementColumnValue(array(row), tableDesc.family, COUNT_COLUMN, 1/*, tableDesc.durability*/);
 ```
+
+## Batch
+
+```java
+            final List<? extends List<? extends Position>> batches = Lists.partition(ps, batchSize);
+            for (List<? extends Position> batch : batches) {
+                final List<Get> gets = new ArrayList<>(batch.size());
+                for (Position pos : batch) {
+                    setPosition(row, index, pos);
+                    gets.add(new Get(array(row)).addColumn(tableDesc.family, Bytes.toBytes(scenario.getCode())));
+                }
+                final Result[] results = table.get(gets);
+                for (int i = 0; i < results.length; i++) {
+                    extract(results[i], batch.get(i));
+                }
+            }
+```

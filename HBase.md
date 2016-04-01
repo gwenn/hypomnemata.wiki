@@ -72,3 +72,20 @@ table.close();
         }
 
 ```
+
+## Delete
+
+```java
+        final List<Delete> deletes = new ArrayList<>();
+        for (...) {
+            final ByteBuffer row = allocateRow();
+...
+            setPosition(row, index, posId);
+            Delete delete = new Delete(array(row));
+            delete.addFamily(tableDesc.family);
+            deletes.add(delete);
+        }
+        try (Table table = hbase.getTable(tableDesc.tableName)) {
+            table.delete(deletes);
+        }
+```

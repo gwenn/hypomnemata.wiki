@@ -112,12 +112,34 @@ table.close();
 ## Batch
 
 ```java
+    private static List<Result> extract(Result r, Position pos) {
+        if (r.isEmpty()) {
+            return null;
+        }
+        List<Result> results = new ArrayList<>();
+        final List<Cell> cells = r.listCells();
+        for (Cell cell : cells) {
+            if (CellUtil.matchingQualifier(cell, QUANTITY_COLUMN)) { // toutes les colonnes sauf la quantité
+                continue;
+            }
+            final String codeCombi = Bytes.toString(cell.getQualifierArray(), cell.getQualifierOffset(), cell.getQualifierLength());
+            final Result result = deserialize(codeCombi, pos,
+                    cell.getValueArray(), cell.getValueOffset(), cell.getValueLength(),
+                    RESULT_COMBINAISON_FACTORY);
+            results.add(result);
+        }
+        return results;
+    }
+```
+
+```java
             final List<? extends List<? extends Position>> batches = Lists.partition(ps, batchSize);
             for (List<? extends Position> batch : batches) {
                 final List<Get> gets = new ArrayList<>(batch.size());
                 for (Position pos : batch) {
                     setPosition(row, index, pos);
-                    gets.add(new Get(array(row)).addColumn(tableDesc.family, Bytes.toBytes(scenario.getCode())));
+                    //gets.add(new Get(array(row)).addColumn(tableDesc.family, Bytes.toBytes(scenario.getCode())));
+                    gets.add(new Get(array(row)).addFamily(tableDesc.family));
                 }
                 final Result[] results = table.get(gets);
                 for (int i = 0; i < results.length; i++) {

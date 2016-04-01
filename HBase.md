@@ -89,3 +89,10 @@ table.close();
             table.delete(deletes);
         }
 ```
+
+## Increment
+
+```java
+        final byte[] row;
+        final long count = table.incrementColumnValue(array(row), tableDesc.family, COUNT_COLUMN, 1/*, tableDesc.durability*/);
+```

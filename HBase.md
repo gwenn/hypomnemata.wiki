@@ -76,6 +76,18 @@ table.close();
 ## Delete
 
 ```java
+    static ByteBuffer allocateRow() {
+        return ByteBuffer.allocate(...);
+    }
+    static byte[] array(ByteBuffer row) {
+        final byte[] bytes = row.array();
+        final byte[] copy = copy(bytes);
+        ArrayUtils.reverse(copy); // Reverse the Key to avoid hotspotting but prevents scanning.
+        return copy;
+    }
+```
+
+```java
         final List<Delete> deletes = new ArrayList<>();
         for (...) {
             final ByteBuffer row = allocateRow();

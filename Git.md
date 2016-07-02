@@ -15,3 +15,13 @@ git push -u origin <branch>
 ```sh
 git stash save <name>
 ```
+
+### interactive
+```sh
+# stage to index
+git add -p
+# index to stage
+git reset -p
+# discard hunk
+git checkout -p
+```
